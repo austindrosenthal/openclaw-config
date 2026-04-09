@@ -1,0 +1,20 @@
+# Never commit these even if accidentally copied
+.env
+*.log
+*.bak
+*.bak.*
+.DS_Store
+sessions/
+media/
+logs/
+browser/
+canvas/
+delivery-queue/
+devices/
+memory/
+subagents/
+tasks/
+runs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,24 @@
+{
+    "tags": {
+        "partnrup": {
+            "description": ""
+        },
+        "personal": {
+            "description": ""
+        },
+        "rose-water-capital": {
+            "description": ""
+        }
+    },
+    "skills": {},
+    "agents": {
+        "main": {
+            "tags": [],
+            "includeBundled": true
+        },
+        "gabe": {
+            "tags": [],
+            "includeBundled": true
+        }
+    }
+}

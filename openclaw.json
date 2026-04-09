@@ -1,0 +1,201 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/Users/austinrosenthal/.openclaw/workspace",
+      "model": {
+        "primary": "anthropic/claude-opus-4-6"
+      },
+      "models": {
+        "openai-codex/gpt-5.4": {}
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "gabe",
+        "name": "gabe",
+        "workspace": "/Users/austinrosenthal/.openclaw/gabe",
+        "agentDir": "/Users/austinrosenthal/.openclaw/agents/gabe/agent",
+        "model": "google/gemini-3.1-pro-preview"
+      }
+    ]
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "[REDACTED]"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowInsecureAuth": true
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "models": {
+    "providers": {
+      "anthropic": {
+        "baseUrl": "http://127.0.0.1:18801",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6",
+            "api": "anthropic-messages",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 5,
+              "output": 25,
+              "cacheRead": 0.5,
+              "cacheWrite": 6.25
+            },
+            "contextWindow": 200000,
+            "maxTokens": 128000
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "provider": "gemini"
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "google:default": {
+        "provider": "google",
+        "mode": "api_key"
+      },
+      "openai-codex:austin@rosewatercap.com": {
+        "provider": "openai-codex",
+        "mode": "oauth",
+        "email": "austin@rosewatercap.com"
+      },
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "token"
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      },
+      "accounts": {
+        "default": {
+          "botToken": "[REDACTED_TELEGRAM_TOKEN]"
+        },
+        "gabe": {
+          "name": "Gabe",
+          "enabled": true,
+          "botToken": "[REDACTED_TELEGRAM_TOKEN]"
+        }
+      }
+    },
+    "slack": {
+      "accounts": {
+        "main": {
+          "botToken": "[REDACTED_SLACK_BOT_TOKEN]",
+          "appToken": "[REDACTED_SLACK_APP_TOKEN]",
+          "groupPolicy": "open"
+        },
+        "gabe": {
+          "botToken": "[REDACTED_SLACK_BOT_TOKEN]",
+          "appToken": "[REDACTED_SLACK_APP_TOKEN]",
+          "groupPolicy": "open"
+        }
+      },
+      "enabled": true
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-06T19:46:31.035Z",
+    "lastRunVersion": "2026.4.5",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.5",
+    "lastTouchedAt": "2026-04-07T18:21:01.100Z"
+  },
+  "plugins": {
+    "entries": {
+      "google": {
+        "enabled": true
+      },
+      "openai": {
+        "enabled": true
+      },
+      "anthropic": {
+        "enabled": true
+      }
+    }
+  },
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "gabe",
+      "match": {
+        "channel": "telegram",
+        "accountId": "gabe"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "main",
+      "match": {
+        "channel": "slack",
+        "accountId": "main"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "gabe",
+      "match": {
+        "channel": "slack",
+        "accountId": "gabe"
+      }
+    }
+  ],
+  "logging": {
+    "level": "trace"
+  },
+  "messages": {
+    "ackReaction": "\ud83d\udc40",
+    "removeAckAfterReply": true,
+    "ackReactionScope": "all"
+  }
+}
